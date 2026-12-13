@@ -2,7 +2,7 @@
 
 > 路线原文：[21周全栈数字孪生转型计划.md](21周全栈数字孪生转型计划.md)
 > 起算日：**2026-12-13（周日）= Day 1** → 终点：**2027-05-08（周六）= Day 147**
-> 当前进度：**Day 1–2 进行中 —— 已完成 0 / 61 项**
+> 当前进度：**Day 1–2 已完成，当前 Day 3–4 —— 1 / 61 项**
 
 ---
 
@@ -73,17 +73,39 @@ git push
 
 ---
 
+## AI 工具分工（DSH + Claude Code）
+
+这套学习的开发方式固定为 **AI 辅助开发**，两套工具分工：
+
+| 工具 | 版本 | 干什么 |
+|---|---|---|
+| **DSH**（本会话） | — | 拆任务、讲原理、**代码 review**、排错、维护进度表 / 性能数据 / 简历素材。有整个工作区的长期上下文和你 147 天的踩坑记录 |
+| **Claude Code** | v2.1.233 | 在终端里直接改文件。适合"一次动很多文件"的重构、批量生成、跑命令 |
+| VS Code + Live Server | — | 手写代码 + 浏览器实时预览 |
+
+**建议的分工原则**（随时可调整）：
+
+- 概念不懂 / 报错看不懂 / 想知道"为什么" → 问 DSH
+- 「把这三个文件都改成 xxx 写法」这类体力活 → Claude Code
+- 两边都能干时 → 谁来都行，但**改完的代码回来给我过一遍**
+
+⚠️ **一条底线**：AI 可以帮你写代码，但 `notes/day-XXX.md` 里「今天真正搞懂的概念」**必须自己写**。
+面试官会追问原理，Claude Code 不能替你去面试。
+
+---
+
 ## 本机环境（2026-12-13 实测）
 
 | 组件 | 状态 | 备注 |
 |---|---|---|
 | Node.js v24.1.0 / npm 11.19 / pnpm 11.24 | ✅ | registry 已切 npmmirror，装包快 |
-| git 2.52 | ✅ | 已配 `a5shawn` / `a5shawn@163.com` |
+| git 2.52 | ✅ | 已配 `a5shawn` / `a5shawn@163.com`，远程走 SSH |
 | Chrome + Edge | ✅ | W5 的 Performance 面板要用 Chrome |
 | NVIDIA RTX 4060 Ti | ✅ | Cesium 大场景、1000 台设备并发毫无压力 |
-| VS Code | ✅ | 需要装 **Live Server** 插件（Day 1 用） |
-| Docker Desktop | ❌ **待装** | W9 起全靠它，建议 W1 就装好 + 配镜像加速 |
-| Cursor | ❌ 可选 | 计划里多处提到，用 VS Code + 我基本等价替代 |
+| VS Code + Live Server | ✅ | 手写代码 + 浏览器实时预览 |
+| **DSH** | ✅ | 教练 / review / 排错 / 进度管理 |
+| **Claude Code** | ✅ v2.1.233 | 终端里的批量改码助手 |
+| Docker Desktop | ✅ v29.10.1 | CLI 已装（用户级安装）。**引擎需手动启动**（`AutoStart=false`），镜像加速还没配 → 见下方坑 8 |
 
 ---
 
@@ -100,6 +122,14 @@ git push
    - 本仓库已改用 **SSH 远程**，并在 `.git/config` 里把 `core.sshCommand` 指向 Windows 自带 OpenSSH
      （`C:/Windows/System32/OpenSSH/ssh.exe`），绕开 Git 自带 MSYS ssh 在这台机器上创建共享内存被拒的问题。
    - 所以：**推送不需要开代理，也用不到账号密码**。换电脑重新 clone 时这些是机器级设置，需要重新配一次。
+8. **Docker 只装了一半（W9 之前必须补齐）**：
+   - 已装：Docker CLI v29.10.1（`%LOCALAPPDATA%\Programs\DockerDesktop`），引擎类型 `wsl2`。
+   - 缺 1：**引擎当前没启动**，且 `AutoStart=false`（开机会不自启）。用之前手动开 Docker Desktop，
+     然后 `docker run hello-world` 验证。
+   - 缺 2：`~/.docker/daemon.json` 里**没有 `registry-mirrors`**，国内直拉 Docker Hub 会超时。
+     W9 拉 PostgreSQL / EMQX / TDengine 之前要配好（镜像源失效很快，到时候我帮你实测哪个能用）。
+   - 附注：在 DSH 沙箱终端里 `wsl -l -v` 会报 `E_ACCESSDENIED`（沙箱限制，不是 WSL 坏了），
+     要查 WSL 状态请在普通 PowerShell 窗口里执行。
 
 ---
 
