@@ -242,4 +242,7 @@
 
 - **打卡天数**：0
 - **最长连续**：0
-- **GitHub 仓库**：⚠️ 待创建（见 README 的打卡命令）
+- **GitHub 仓库**：✅ [a5shawn/visualization](https://github.com/a5shawn/visualization)（main 分支，SSH 推送）
+- **提交记录**：
+  - `a626c9c` chore: 初始化工作区
+  - `c909a89` feat(day1): 起算日调整 + Day1 脚手架 + 预览服务

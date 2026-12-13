@@ -54,20 +54,22 @@ node tools/serve.mjs
 
 ## 打卡命令
 
+仓库已接通：**https://github.com/a5shawn/visualization**（SSH 远程，不用账号密码）
+
 ```powershell
 git add -A
 git commit -m "Day 12: TresJS ref 驱动立方体旋转"
 git push
 ```
 
-⚠️ **GitHub 远程仓库还没建**。第一次打卡前，去 GitHub 新建一个空仓库（私有也行），然后：
+| 项 | 值 |
+|---|---|
+| 远程 | `git@github.com:a5shawn/visualization.git` |
+| 分支 | `main` |
+| 提交信息 | 建议 `Day N: 干了什么`（可中英混写） |
 
-```powershell
-git remote add origin https://github.com/a5shawn/你的仓库名.git
-git push -u origin main
-```
-
-> 面试官看的是**提交记录的连续性**，不是代码多漂亮。断更比写错更致命。
+> 面试官看的是**提交记录的连续性**，不是代码多漂亮。哪怕当天只改了一行文档，也要 commit。
+> 断更比写错更致命。
 
 ---
 
@@ -93,6 +95,11 @@ git push -u origin main
 4. **TDengine 驱动换了**：计划 Day 101 说「可以用原生驱动」，但 `tdengine` 原生包在 npm 上已不存在，Windows 上编译 C++ 客户端是地狱。**W15 直接用 `@tdengine/websocket@3.5.0`**（纯 JS，走 WebSocket，不用编译）。
 5. **2027 春节 2 月 6 日**，正好撞在 W8（Cesium 集成周）。预留 3–5 天缓冲，Day 147 实际大概率顺延到 5 月中，不用焦虑。
 6. **版本代差**：教程普遍是 2024 年版本，本机装到的是 three 0.187 / TresJS 5.12 / Cesium 1.148 / NestJS 12 / ECharts 6 / Pinia 4 / Vite 8 / TS 7。API 有变化时以官方文档为准，我帮你对照。
+7. **git 推送的两个环境坑（已修好，别再踩）**：
+   - 全局 `http.proxy = 127.0.0.1:7897`：代理程序没启动时，HTTPS 推送会直接失败（`Failed to connect ... via 127.0.0.1`）。
+   - 本仓库已改用 **SSH 远程**，并在 `.git/config` 里把 `core.sshCommand` 指向 Windows 自带 OpenSSH
+     （`C:/Windows/System32/OpenSSH/ssh.exe`），绕开 Git 自带 MSYS ssh 在这台机器上创建共享内存被拒的问题。
+   - 所以：**推送不需要开代理，也用不到账号密码**。换电脑重新 clone 时这些是机器级设置，需要重新配一次。
 
 ---
 
