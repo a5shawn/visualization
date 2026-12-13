@@ -9,9 +9,9 @@
 
 | 项 | 值 |
 |---|---|
-| 完成任务 | **0 / 61 项** |
-| 当前 | **Day 1–2（进行中）** — W1 原生 Three.js 扫盲 |
-| 连续打卡 | 0 天 |
+| 完成任务 | **1 / 61 项** |
+| 当前 | **Day 3–4（下一步）** — OrbitControls 鼠标拖拽 + 滚轮缩放 |
+| 连续打卡 | 1 天 |
 | 最近更新 | 2026-12-13 |
 
 **图例**：`[ ]` 未开始 · `[x]` 完成 · `[~]` 跳过了（计划允许，不算失败）
@@ -24,7 +24,8 @@
 > 求职产出：**项目①《基于 Vue 3 + TresJS 的工业设备三维监控模块》**
 
 ### W1 · 原生 Three.js 扫盲（Day 1–7）
-- [ ] **Day 1–2** Scene / Camera / Renderer 三件套，CDN 引 Three.js，画出旋转的红色立方体
+- [x] **Day 1–2** Scene / Camera / Renderer 三件套，CDN 引 Three.js，画出旋转的红色立方体
+  - 完成于 2026-12-13（提前 1 天）｜代码：`code/w01-native-three/index.html`（53 行 JS）
 - [ ] **Day 3–4** 引入 OrbitControls：鼠标拖拽旋转 + 滚轮缩放
 - [ ] **Day 5–6** 光照：AmbientLight 环境光 + DirectionalLight 平行光，解决模型「黑乎乎」
 - [ ] **Day 7** Sketchfab / Poly Pizza 下载免费 `.glb` 工业设备模型，GLTFLoader 加载并调大小位置
@@ -240,9 +241,11 @@
 
 ## 📅 打卡
 
-- **打卡天数**：0
-- **最长连续**：0
+- **打卡天数**：1
+- **最长连续**：1 天
 - **GitHub 仓库**：✅ [a5shawn/visualization](https://github.com/a5shawn/visualization)（main 分支，SSH 推送）
 - **提交记录**：
   - `a626c9c` chore: 初始化工作区
   - `c909a89` feat(day1): 起算日调整 + Day1 脚手架 + 预览服务
+  - `9d9dfa2` chore: 接通 GitHub 远程仓库（SSH）
+  - `...` Day 1: 三件套 → 旋转立方体（收工提交）

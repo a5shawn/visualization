@@ -16,17 +16,18 @@
 
 ## 🧠 先建立 3 个概念（花 10 分钟，别急着写代码）
 
-| 概念 | 打比方 | 一句话作用 |
-|---|---|---|
-| **Scene 场景** | 影棚 | 所有 3D 物体都得 `scene.add()` 进去，否则它不存在于这个世界 |
-| **Camera 相机** | 摄影机 | 决定你从哪个角度看场景。有物体没相机 = 黑屏 |
-| **Renderer 渲染器** | 放映机 | 把「场景 + 相机」算成一张 2D 图片，贴到网页的 canvas 上 |
+| 概念                | 打比方 | 一句话作用                                                  |
+| ------------------- | ------ | ----------------------------------------------------------- |
+| **Scene 场景**      | 影棚   | 所有 3D 物体都得 `scene.add()` 进去，否则它不存在于这个世界 |
+| **Camera 相机**     | 摄影机 | 决定你从哪个角度看场景。有物体没相机 = 黑屏                 |
+| **Renderer 渲染器** | 放映机 | 把「场景 + 相机」算成一张 2D 图片，贴到网页的 canvas 上     |
 
 > **关键认知**：3D 不是「画一次」，而是**每秒重画约 60 次**。
 > 所以「旋转」不是把立方体转到某个角度，而是**每帧把角度加一点点**。
 > 记住这一点 —— 后面 WebSocket 推数据让模型变色、让风扇转，全是同一套机制。
 
 **坐标系（右手系）**
+
 - x 轴：向右为正
 - y 轴：向上为正
 - z 轴：**正方向朝屏幕外（朝你）**
@@ -49,27 +50,33 @@
 ```html
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <title>Day 1 · 红色立方体</title>
-  <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
-  </style>
-</head>
-<body>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-    }
-  }
-  </script>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Day 1 · 红色立方体</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #111;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
 
-  <script type="module">
-    // 今天所有 JS 代码都写在这里
-  </script>
-</body>
+    <script type="module">
+      // 今天所有 JS 代码都写在这里
+    </script>
+  </body>
 </html>
 ```
 
@@ -80,13 +87,18 @@
 ### 第 3 步：三件套
 
 ```js
-import * as THREE from 'three';
+import * as THREE from "three";
 
 // 1. 影棚
 const scene = new THREE.Scene();
 
 // 2. 摄影机：视野角度(度) / 宽高比 / 近裁面 / 远裁面
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000,
+);
 camera.position.set(0, 0, 5);
 
 // 3. 放映机
@@ -101,10 +113,10 @@ document.body.appendChild(renderer.domElement); // 把 canvas 塞进页面
 ### 第 4 步：造立方体
 
 ```js
-const geometry = new THREE.BoxGeometry(1, 1, 1);                    // 形状：1×1×1
-const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });  // 外观：纯红
-const cube = new THREE.Mesh(geometry, material);                    // 形状 + 外观 = 一个物体
-scene.add(cube);                                                    // 放进影棚
+const geometry = new THREE.BoxGeometry(1, 1, 1); // 形状：1×1×1
+const material = new THREE.MeshBasicMaterial({ color: 0xff0000 }); // 外观：纯红
+const cube = new THREE.Mesh(geometry, material); // 形状 + 外观 = 一个物体
+scene.add(cube); // 放进影棚
 ```
 
 - `0xff0000` 是十六进制颜色（红）。想换色搜「hex color picker」随便挑。
@@ -124,12 +136,12 @@ renderer.render(scene, camera);
 
 ```js
 function animate() {
-  requestAnimationFrame(animate);   // 告诉浏览器：下一帧再叫我（约 60 次/秒）
+  requestAnimationFrame(animate); // 告诉浏览器：下一帧再叫我（约 60 次/秒）
 
-  cube.rotation.x += 0.01;          // 每帧加一点点 → 视觉上就是匀速旋转
+  cube.rotation.x += 0.01; // 每帧加一点点 → 视觉上就是匀速旋转
   cube.rotation.y += 0.01;
 
-  renderer.render(scene, camera);   // 每帧都要重画，不画就不会动
+  renderer.render(scene, camera); // 每帧都要重画，不画就不会动
 }
 animate();
 ```
@@ -137,9 +149,9 @@ animate();
 ### 第 7 步：窗口自适应（可选，但建议今天就做）
 
 ```js
-window.addEventListener('resize', () => {
+window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();  // 改了相机参数后必须调，否则画面变形
+  camera.updateProjectionMatrix(); // 改了相机参数后必须调，否则画面变形
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 ```
@@ -165,17 +177,17 @@ window.addEventListener('resize', () => {
 
 ## 🚑 报错速查
 
-| 现象 | 根因 | 解法 |
-|---|---|---|
-| 页面全黑，控制台没报错 | 相机位置不对 / 忘了 `renderer.render()` | `camera.position.set(0, 0, 5)` |
-| `Failed to resolve module specifier "three"` | importmap 缺失、写错，或不在 module script 之前 | importmap 放最前，检查引号括号 |
-| `CORS policy ... origin 'null'` | 用 `file://` 打开的 | 用 Live Server |
-| `404 (Not Found) three.module.js` | CDN 版本号写错 | 必须写 `three@0.187.0` 三段式 |
-| 方块是黑的 | 误用了 `MeshStandardMaterial` 但没打光 | 今天用 `MeshBasicMaterial` |
-| 右边/下面有白边和滚动条 | body 默认有 margin | `margin: 0; overflow: hidden` |
-| 方块边缘很糊 | 没设 pixelRatio | `setPixelRatio(...)` |
-| `Cannot read properties of undefined (reading 'domElement')` | WebGL 被禁用 | Chrome 设置里开硬件加速，或换 Edge 试 |
-| 报 `THREE is not defined` | 忘了 `import * as THREE from 'three'` | 补上 import |
+| 现象                                                         | 根因                                            | 解法                                  |
+| ------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------- |
+| 页面全黑，控制台没报错                                       | 相机位置不对 / 忘了 `renderer.render()`         | `camera.position.set(0, 0, 5)`        |
+| `Failed to resolve module specifier "three"`                 | importmap 缺失、写错，或不在 module script 之前 | importmap 放最前，检查引号括号        |
+| `CORS policy ... origin 'null'`                              | 用 `file://` 打开的                             | 用 Live Server                        |
+| `404 (Not Found) three.module.js`                            | CDN 版本号写错                                  | 必须写 `three@0.187.0` 三段式         |
+| 方块是黑的                                                   | 误用了 `MeshStandardMaterial` 但没打光          | 今天用 `MeshBasicMaterial`            |
+| 右边/下面有白边和滚动条                                      | body 默认有 margin                              | `margin: 0; overflow: hidden`         |
+| 方块边缘很糊                                                 | 没设 pixelRatio                                 | `setPixelRatio(...)`                  |
+| `Cannot read properties of undefined (reading 'domElement')` | WebGL 被禁用                                    | Chrome 设置里开硬件加速，或换 Edge 试 |
+| 报 `THREE is not defined`                                    | 忘了 `import * as THREE from 'three'`           | 补上 import                           |
 
 ---
 
@@ -193,19 +205,22 @@ window.addEventListener('resize', () => {
 
 ## 🛠️ W1 结束前要办的事
 
-- [ ] 装 Docker Desktop + 配镜像加速（W9 就要用，别拖）
+- [x] 装 Docker Desktop + 配镜像加速（W9 就要用，别拖）
 - [x] VS Code 装 Live Server 插件
-- [ ] 去 GitHub 建空仓库，把本地 git 推上去
+- [x] 去 GitHub 建空仓库，把本地 git 推上去
 
 ---
 
 ## 📝 我的笔记（自己填，别空着）
 
 ### 1. 三件套是什么
+
 （写这里）
 
 ### 2. 为什么用 requestAnimationFrame
+
 （写这里）
 
 ### 3. 今天卡在哪
+
 （写这里）
