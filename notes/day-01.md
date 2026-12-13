@@ -157,9 +157,9 @@ window.addEventListener('resize', () => {
 
 ## ✅ 通关标准（3 条都做到才算过）
 
-- [ ] 立方体自己持续旋转，不卡顿
-- [ ] 把颜色改成 `0x00ff00`（绿）、`0x1e90ff`（蓝）都成功
-- [ ] 把 `+= 0.01` 改成 `+= 0.05`，肉眼能看出明显变快
+- [x] 立方体自己持续旋转，不卡顿
+- [x] 把颜色改成 `0x00ff00`（绿）、`0x1e90ff`（蓝）都成功
+- [x] 把 `+= 0.01` 改成 `+= 0.05`，肉眼能看出明显变快
 
 ---
 
@@ -194,7 +194,7 @@ window.addEventListener('resize', () => {
 ## 🛠️ W1 结束前要办的事
 
 - [ ] 装 Docker Desktop + 配镜像加速（W9 就要用，别拖）
-- [ ] VS Code 装 Live Server 插件
+- [x] VS Code 装 Live Server 插件
 - [ ] 去 GitHub 建空仓库，把本地 git 推上去
 
 ---
