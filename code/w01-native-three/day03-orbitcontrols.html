@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 3-4 · OrbitControls 鼠标围绕旋转</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #111;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+  ================================================================
+  Day 3–4 ｜ OrbitControls：用鼠标围着立方体转
+  ----------------------------------------------------------------
+  这个文件是在你 Day 1 的代码基础上改的，Day 1 的部分不用动。
+  只有 5 个 TODO，按顺序写，每写完一个存盘 + F5。
+  ================================================================
+-->
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 1 ── 引入 OrbitControls（写在这一行下面）                │
+      // │ 预期现象：页面没变化（只是把工具拿进来了）                    │
+      // │ 提示：OrbitControls 不属于 three 核心，它放在 addons 里。     │
+      // │      import { OrbitControls } from "three/addons/controls/OrbitControls.js"; │
+      // │ 问自己：这个 "three/addons/" 前缀是从哪来的？（看上面 importmap）│
+      // └──────────────────────────────────────────────────────────────┘
+
+      // ---------- 以下是 Day 1 已经写好的部分 ----------
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+      camera.position.set(0, 0, 5);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 0 ── 补上 Day 1 漏的那一行（就写在这里）                 │
+      // │ 预期现象：高 DPI 屏幕上立方体边缘变清晰（100% 缩放看不出差别）│
+      // │ 提示：renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); │
+      // └──────────────────────────────────────────────────────────────┘
+
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document.body.appendChild(renderer.domElement);
+
+      const geometry = new THREE.BoxGeometry(1, 1, 1);
+      const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+      const cube = new THREE.Mesh(geometry, material);
+      scene.add(cube);
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 2 ── 创建控制器（写在这里，必须在这个位置）              │
+      // │ 预期现象：还没有（控制器空转，没接管相机）                    │
+      // │ 提示：const controls = new OrbitControls(camera, renderer.domElement); │
+      // │                                                              │
+      // │ ⚠️ 为什么必须写在这里：创建一个控制器就要把「相机 + 画布」     │
+      // │    两个东西交给它。画布是上面 appendChild 出来的 domElement。  │
+      // │    如果写到 animate() 调用之后，第一帧运行时会报             │
+      // │    "Cannot access 'controls' before initialization"。         │
+      // └──────────────────────────────────────────────────────────────┘
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 2.5 ── 打开"阻尼"（惯性）（紧跟在 TODO 2 下面）          │
+      // │ 预期现象：松开鼠标后镜头会滑一下再停（不做也没关系，体验差些）│
+      // │ 提示：controls.enableDamping = true;                          │
+      // └──────────────────────────────────────────────────────────────┘
+
+      // ---------- 动画循环 ----------
+      function animate() {
+        requestAnimationFrame(animate);
+
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.01;
+
+        // ┌────────────────────────────────────────────────────────────┐
+        // │ TODO 3 ── 让控制器每帧更新（写在这一行下面）                │
+        // │ 预期现象：拖拽能用了、松开手有惯性                         │
+        // │ 提示：controls.update();                                    │
+        // │                                                            │
+        // │ ⚠️ 少了这一行：拖拽其实也能用（OrbitControls 自己监听鼠标），│
+        // │    但 enableDamping 的惯性永远衰减不完 —— 松手前后感觉怪。   │
+        // │    这是 90% 教程不解释、但面试常问的点。                     │
+        // └────────────────────────────────────────────────────────────┘
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // ---------- 窗口自适应 ----------
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 4（可选）── 限制镜头能拉多近、多远                       │
+      // │ 预期现象：滚轮拉近到一定距离就进不去了（不会钻进立方体里）    │
+      // │ 提示：controls.minDistance = 2;   controls.maxDistance = 15;  │
+      // └──────────────────────────────────────────────────────────────┘
+
+      // ┌──────────────────────────────────────────────────────────────┐
+      // │ TODO 5（可选）── 让镜头自己慢慢转（展示用，后面大屏常用）     │
+      // │ 预期现象：不动鼠标，镜头自己绕着立方体转                      │
+      // │ 提示：controls.autoRotate = true;  controls.autoRotateSpeed = 1.0; │
+      // │      （记得：autoRotate 也依赖 TODO 3 的 controls.update()） │
+      // └──────────────────────────────────────────────────────────────┘
+    </script>
+  </body>
+</html>
