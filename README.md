@@ -30,7 +30,7 @@
 | `code/` | 所有练习代码，按周分目录 |
 | `code/w01-native-three/` | W1 原生 Three.js 练习（Day 1 从这里开始） |
 | `assets/` | 截图、录屏、FPS 对比图（简历要用，必须留） |
-| `tools/serve.mjs` | 本地预览服务（零依赖，见下方「每天怎么预览」） |
+| `tools/` | `serve.mjs` 本地预览服务 + `check-docker-mirrors.mjs` 镜像源体检 |
 
 每个阶段会新建自己的目录：`code/w02-tresjs/`、`code/w08-cesium/`、`code/w13-nestjs/` ……
 
@@ -109,6 +109,32 @@ git push
 
 ---
 
+## 🐳 Docker 备忘（W9 起天天用）
+
+```powershell
+# 1. 启动：AutoStart=false，每次开机后要手动开一次
+#    双击「Docker Desktop」，等右下角托盘图标变绿（约 10–30 秒）
+
+# 2. 看镜像源是否生效
+docker info -f '{{json .RegistryConfig.Mirrors}}'
+
+# 3. 镜像源体检（国内源失效很快，docker pull 拉不动时先跑这个）
+node tools/check-docker-mirrors.mjs
+
+# 4. 改完 daemon.json 后让它生效
+docker desktop restart
+```
+
+- 配置文件：`C:\Users\Administrator\.docker\daemon.json`
+- 改动前备份：`daemon.json.bak-20261213`、`daemon.json.bak-20261213-v2`
+- 当前镜像源：`https://dockerproxy.net`（主）、`https://docker.xuanyuan.me`（备）
+- 已预拉镜像：`postgres:17`（W9 直接可用）
+
+> ⚠️ **DSH 沙箱里 `docker` 命令连不上引擎**（Windows 命名管道被沙箱禁止，报错很像"引擎没启动"）。
+> 跑 docker 命令请开普通 PowerShell 窗口，或者跟我说一声，我用「完全权限」执行。
+
+---
+
 ## 已知的坑（提前记下，省得到时候抓瞎）
 
 1. **`D:\Program\vis` 有 Windows 权限问题**：已修复，备份在 `.acl-recovery\`（该目录已加入 .gitignore）。如果哪天又出现「拒绝访问」，跟我说。
@@ -122,14 +148,19 @@ git push
    - 本仓库已改用 **SSH 远程**，并在 `.git/config` 里把 `core.sshCommand` 指向 Windows 自带 OpenSSH
      （`C:/Windows/System32/OpenSSH/ssh.exe`），绕开 Git 自带 MSYS ssh 在这台机器上创建共享内存被拒的问题。
    - 所以：**推送不需要开代理，也用不到账号密码**。换电脑重新 clone 时这些是机器级设置，需要重新配一次。
-8. **Docker 只装了一半（W9 之前必须补齐）**：
-   - 已装：Docker CLI v29.10.1（`%LOCALAPPDATA%\Programs\DockerDesktop`），引擎类型 `wsl2`。
-   - 缺 1：**引擎当前没启动**，且 `AutoStart=false`（开机会不自启）。用之前手动开 Docker Desktop，
-     然后 `docker run hello-world` 验证。
-   - 缺 2：`~/.docker/daemon.json` 里**没有 `registry-mirrors`**，国内直拉 Docker Hub 会超时。
-     W9 拉 PostgreSQL / EMQX / TDengine 之前要配好（镜像源失效很快，到时候我帮你实测哪个能用）。
-   - 附注：在 DSH 沙箱终端里 `wsl -l -v` 会报 `E_ACCESSDENIED`（沙箱限制，不是 WSL 坏了），
-     要查 WSL 状态请在普通 PowerShell 窗口里执行。
+8. **Docker 已配好，但这 4 件事要记住**（2026-12-13 实测）：
+   - ✅ CLI + 引擎 v29.10.1，`wsl2` 后端，镜像加速已生效：
+     `registry-mirrors = ["https://dockerproxy.net", "https://docker.xuanyuan.me"]`
+   - ⚠️ `AutoStart=false` —— 开机会不自启，用之前手动开 Docker Desktop（或去设置里打开自启）。
+   - ⚠️ **国内镜像源现在大批「半死」**：`docker.1ms.run`、`docker.m.daocloud.io`、`hub.rat.dev` 这类，
+     manifest 能拉到，但镜像层被重定向到被墙的 CDN（`r2.daocloud.vip`、CloudFront 等），
+     `docker pull` 会在下载层报 `EOF` 失败。**`dockerproxy.net` 是实测唯一层数据直供、不跳 CDN 的源**。
+     源失效很快，拉不动时先跑 `node tools/check-docker-mirrors.mjs`（会一直测到真实下载镜像层，不会误判）。
+   - ⚠️ **DSH 沙箱里 `docker` 命令连不上引擎**（Windows 命名管道被沙箱禁止，报错很像「引擎没运行」）。
+     要用普通 PowerShell 窗口，或者让我用「完全权限」执行。
+   - 兜底：**直连 Docker Hub 其实也是通的**（实测 `postgres:17` 37.5 秒、约 4MB/s），
+     就算所有镜像源都挂了也不至于卡死。
+   - 附注：DSH 沙箱里 `wsl -l -v` 会报 `E_ACCESSDENIED`（沙箱限制，不是 WSL 坏了），要在普通终端查。
 
 ---
 

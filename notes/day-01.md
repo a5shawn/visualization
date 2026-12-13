@@ -205,9 +205,9 @@ window.addEventListener("resize", () => {
 
 ## 🛠️ W1 结束前要办的事
 
-- [x] 装 Docker Desktop（v29.10.1 已装 ✅）
-- [ ] 配镜像加速（`~/.docker/daemon.json` 里还没有 `registry-mirrors`，W9 前必须补）
-- [ ] 手动启动一次 Docker Desktop，`docker run hello-world` 验证引擎能跑
+- [x] 装 Docker Desktop（v29.10.1 ✅）
+- [x] 配镜像加速（`dockerproxy.net` + `xuanyuan.me`，已生效 ✅）
+- [x] 验证引擎能跑（`docker pull postgres:17` 成功，37.5 秒 ✅）
 - [x] VS Code 装 Live Server 插件
 - [x] 去 GitHub 建空仓库，把本地 git 推上去
 

@@ -211,7 +211,8 @@
 
 | 日期 | Day | 报错关键词 | 根因 | 解法 |
 |---|---|---|---|---|
-| | | | | |
+| 12-13 | W1 | `docker pull` 下载层 `EOF` | 镜像源把镜像层重定向到被墙的 CDN | 换 `dockerproxy.net`（层数据直供），见 README |
+| 12-13 | W1 | `docker info` 报引擎未运行 | DSH 沙箱禁止访问 Windows 命名管道，不是引擎真没起 | 用普通 PowerShell 跑 docker 命令 |
 
 ## 📅 日期参考表（周次 → 日历，不必抠星期几）
 
