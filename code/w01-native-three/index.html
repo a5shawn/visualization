@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 1 · 我的第一个 3D 立方体</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+
+<!--
+  ================================================================
+  Day 1–2 ｜ 你自己的练习文件（照着 TODO 往下写）
+  ----------------------------------------------------------------
+  规则：
+    1. 一次只写一个 TODO，写完就按 Ctrl+S 保存，然后 F5 刷新
+    2. 看到「预期现象」再写下一个，不要一口气写完再刷新
+    3. 卡住 → 看 notes/day-01.md 对应的「第 X 步」
+    4. 卡住超过 20 分钟 → 再看同目录的「参考-红色旋转立方体.html」
+       或者把报错原文直接丢给我
+  ================================================================
+-->
+
+<!-- ✅ 已给你写好：importmap（告诉浏览器去哪里下载 three） -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+
+// ✅ 已给你写好：把 three 整个引进来（每个 module script 开头都要有这句）
+import * as THREE from 'three';
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │ TODO 1 ── 三件套（Scene / Camera / Renderer）                │
+// │ 预期现象：还是一整页纯黑 —— 这次是画布铺满了，但还没有物体   │
+// │ 提示：                                                       │
+// │   const scene   = new THREE.Scene();                         │
+// │   const camera  = new THREE.PerspectiveCamera(75, 宽高比, 0.1, 1000); │
+// │            然后 camera.position.set(0, 0, 5);               │
+// │   const renderer = new THREE.WebGLRenderer({ antialias: true }); │
+// │            然后 renderer.setSize(窗口宽, 窗口高);            │
+// │            然后 document.body.appendChild(renderer.domElement); │
+// │ 对照 notes/day-01.md「第 3 步」                              │
+// └──────────────────────────────────────────────────────────────┘
+
+// TODO 1 写在这里
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │ TODO 2 ── 造一个立方体                                        │
+// │ 预期现象：还是全黑！因为还没写「渲染」那一句（TODO 3）        │
+// │ 提示：                                                       │
+// │   const geometry = new THREE.BoxGeometry(1, 1, 1);           │
+// │   const material = new THREE.MeshBasicMaterial({ color: 0xff0000 }); │
+// │   const cube     = new THREE.Mesh(geometry, material);       │
+// │   scene.add(cube);                                           │
+// │ 对照「第 4 步」                                              │
+// └──────────────────────────────────────────────────────────────┘
+
+// TODO 2 写在这里
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │ TODO 3 ── 先渲染一帧，确认能看见                              │
+// │ 预期现象：🟥 一个静止的红色方块！                             │
+// │ ⭐ 看到这一步才算「地基验收」过了，再往下写动画。             │
+// │ 提示：renderer.render(scene, camera);                        │
+// └──────────────────────────────────────────────────────────────┘
+
+// TODO 3 写在这里
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │ TODO 4 ── 让它转起来                                          │
+// │ 预期现象：🔄 方块自己匀速旋转                                 │
+// │ 提示：                                                       │
+// │   function animate() {                                       │
+// │     requestAnimationFrame(animate);                          │
+// │     cube.rotation.x += 0.01;                                 │
+// │     cube.rotation.y += 0.01;                                 │
+// │     renderer.render(scene, camera);                          │
+// │   }                                                          │
+// │   animate();                                                 │
+// │ 对照「第 6 步」                                              │
+// └──────────────────────────────────────────────────────────────┘
+
+// TODO 4 写在这里
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │ TODO 5（可选）── 窗口自适应                                    │
+// │ 预期现象：拖动浏览器窗口边缘，方块不变形                      │
+// │ 提示：监听 window 的 resize 事件，改 camera.aspect 然后调用   │
+// │       camera.updateProjectionMatrix()，再 renderer.setSize() │
+// │ 对照「第 7 步」                                              │
+// └──────────────────────────────────────────────────────────────┘
+
+// TODO 5 写在这里
+
+</script>
+</body>
+</html>
